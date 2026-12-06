@@ -2,7 +2,7 @@
 
 [![hpower2/iafri-x402-mcp MCP server](https://glama.ai/mcp/servers/hpower2/iafri-x402-mcp/badges/score.svg)](https://glama.ai/mcp/servers/hpower2/iafri-x402-mcp)
 
-Zero-dependency Python 3.9+ `stdio`-to-Streamable-HTTP MCP bridge to **74 live pay-per-call APIs & MCP tools** (including keyless OpenAI-compatible `/v1/chat/completions`) with **dual-chain USDC settlement (Base mainnet + Solana mainnet)** and **dual-protocol payment support (x402 v2 + MPP)** at `https://x402.iafri.com/mcp`.
+Zero-dependency Python 3.9+ `stdio`-to-Streamable-HTTP MCP bridge to **90 live pay-per-call APIs & MCP tools** (including keyless OpenAI-compatible `/v1/chat/completions`) with **dual-chain USDC settlement (Base mainnet + Solana mainnet)** and **dual-protocol payment support (x402 v2 + MPP)** at `https://x402.iafri.com/mcp`.
 
 No npm, no PyPI packages, no API keys or accounts required—pay per call ($0.001–$0.005 USDC) with **x402 v2** or **MPP (Machine Payments Protocol)** on **Base** (`eip155:8453`) or **Solana** (`solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp`).
 
@@ -77,7 +77,7 @@ Example MCP client config with Docker:
 | `X402_MCP_URL` | `https://x402.iafri.com/mcp` | Upstream Streamable HTTP MCP endpoint |
 | `X402_MCP_TIMEOUT` | `30` | HTTP request timeout in seconds |
 
-## Available Tools (74 Live Dual-Chain Base + Solana USDC / x402 v2 + MPP Tools & Endpoints)
+## Available Tools (90 Live Dual-Chain Base + Solana USDC / x402 v2 + MPP Tools & Endpoints)
 
 ### Keyless AI Inference & Security Analysis
 | Tool | Price (USDC) | Description |
@@ -165,7 +165,27 @@ Example MCP client config with Docker:
 | `ai_test_gen` | $0.003 | Keyless AI unit test generator (pytest, unittest, jest, vitest, go, junit) |
 | `ai_meeting_notes` | $0.003 | Keyless AI meeting transcript extractor (summary, decisions, action items) |
 
-> Full live 74-tool catalog & OpenAPI 3.1 schema: [`https://x402.iafri.com/.well-known/x402`](https://x402.iafri.com/.well-known/x402) and [`https://x402.iafri.com/openapi.json`](https://x402.iafri.com/openapi.json).
+### Expanded Market, Research, On-Chain & AI Workflow Suite (v2.7.0)
+| Tool | Price (USDC) | Description |
+| --- | --- | --- |
+| `crypto_trending` | $0.002 | Live CoinGecko trending coins, categories & search momentum |
+| `arxiv_search` | $0.001 | Live arXiv academic paper search with abstracts, authors & PDF links |
+| `hn_search` | $0.001 | Live Hacker News Algolia story & discussion search |
+| `macro_indicator` | $0.002 | Live World Bank macroeconomic indicators (GDP, CPI, unemployment) by country |
+| `wiki_entity` | $0.001 | Structured Wikipedia & Wikidata entity summary, facts & links |
+| `ai_schema_gen` | $0.003 | Keyless AI JSON Schema / TypeScript / Pydantic model generator |
+| `ai_email_draft` | $0.003 | Keyless AI professional email drafter with tone & context controls |
+| `ai_fact_extract` | $0.003 | Keyless AI structured claim, entity & fact extractor from raw text |
+| `erc20_token_info` | $0.002 | Live ERC-20 token metadata, supply, decimals & market metrics |
+| `solana_network_stats` | $0.001 | Live Solana mainnet TPS, epoch progress, slot & validator stats |
+| `rust_go_audit` | $0.002 | Live Rust (`crates.io`) & Go module vulnerability scanner via OSV.dev |
+| `crypto_ohlc_vol` | $0.002 | Live crypto OHLC candles & realized volatility metrics |
+| `scholar_citations` | $0.002 | Live OpenAlex / Semantic Scholar academic citation & paper lookup |
+| `ai_openapi_gen` | $0.003 | Keyless AI OpenAPI 3.1 specification generator from endpoint descriptions |
+| `ai_log_triage` | $0.003 | Keyless AI stack trace & error log root-cause triage |
+| `ai_competitor_matrix` | $0.003 | Keyless AI structured competitor feature & positioning comparison matrix |
+
+> Full live 90-tool catalog & OpenAPI 3.1 schema: [`https://x402.iafri.com/.well-known/x402`](https://x402.iafri.com/.well-known/x402) and [`https://x402.iafri.com/openapi.json`](https://x402.iafri.com/openapi.json).
 
 ## License
 
