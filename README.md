@@ -2,7 +2,7 @@
 
 [![hpower2/iafri-x402-mcp MCP server](https://glama.ai/mcp/servers/hpower2/iafri-x402-mcp/badges/score.svg)](https://glama.ai/mcp/servers/hpower2/iafri-x402-mcp)
 
-Zero-dependency Python 3.9+ `stdio`-to-Streamable-HTTP MCP bridge to **35 live pay-per-call APIs & MCP tools** (44 OpenAPI operations) with **dual-chain USDC settlement (Base mainnet + Solana mainnet)** and **dual-protocol payment support (x402 v2 + MPP)** at `https://x402.iafri.com/mcp`.
+Zero-dependency Python 3.9+ `stdio`-to-Streamable-HTTP MCP bridge to **50 live pay-per-call APIs & MCP tools** (including keyless OpenAI-compatible `/v1/chat/completions`) with **dual-chain USDC settlement (Base mainnet + Solana mainnet)** and **dual-protocol payment support (x402 v2 + MPP)** at `https://x402.iafri.com/mcp`.
 
 No npm, no PyPI packages, no API keys or accounts required—pay per call ($0.001–$0.005 USDC) with **x402 v2** or **MPP (Machine Payments Protocol)** on **Base** (`eip155:8453`) or **Solana** (`solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp`).
 
@@ -77,7 +77,18 @@ Example MCP client config with Docker:
 | `X402_MCP_URL` | `https://x402.iafri.com/mcp` | Upstream Streamable HTTP MCP endpoint |
 | `X402_MCP_TIMEOUT` | `30` | HTTP request timeout in seconds |
 
-## Available Tools (35 Dual-Chain Base + Solana USDC / x402 v2 + MPP Tools)
+## Available Tools (50 Live Dual-Chain Base + Solana USDC / x402 v2 + MPP Tools & Endpoints)
+
+### Keyless AI Inference & Security Analysis
+| Tool | Price (USDC) | Description |
+| --- | --- | --- |
+| `v1_chat_completions` | $0.002+ | Keyless OpenAI-compatible `/v1/chat/completions` LLM gateway settled per request in Base or Solana USDC |
+| `ai_extract_json` | $0.002 | Structured JSON extraction from unstructured text or URLs against a caller-supplied schema |
+| `ai_url_summarize` | $0.002 | Fetch and summarize any public URL into concise key takeaways |
+| `ai_code_review` | $0.005 | Automated security, bug, and maintainability review for code snippets or diffs |
+| `ai_contract_audit` | $0.005 | Smart-contract vulnerability and rug-pull heuristic audit |
+| `solana_tx_status` | $0.002 | Solana transaction finality, fee, and SPL/USDC transfer receipt decoder |
+| `perp_funding_arb` | $0.005 | Cross-venue perpetual funding-rate arbitrage scanner |
 
 ### Crypto, DeFi, Security & On-Chain (13)
 | Tool | Price (USDC) | Description |
