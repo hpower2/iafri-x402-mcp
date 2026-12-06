@@ -2,9 +2,22 @@
 
 [![hpower2/iafri-x402-mcp MCP server](https://glama.ai/mcp/servers/hpower2/iafri-x402-mcp/badges/score.svg)](https://glama.ai/mcp/servers/hpower2/iafri-x402-mcp)
 
-Zero-dependency Python 3.9+ `stdio`-to-Streamable-HTTP MCP bridge to **27 live pay-per-call x402 v2 tools** settled in **USDC on Base mainnet** (`https://x402.iafri.com/mcp`).
+Zero-dependency Python 3.9+ `stdio`-to-Streamable-HTTP MCP bridge to **35 live pay-per-call APIs & MCP tools** (44 OpenAPI operations) with **dual-chain USDC settlement (Base mainnet + Solana mainnet)** and **dual-protocol payment support (x402 v2 + MPP)** at `https://x402.iafri.com/mcp`.
 
-No npm, no PyPI packages, no API keys or accounts required—pay per call with x402 v2 micropayments on Base.
+No npm, no PyPI packages, no API keys or accounts required—pay per call ($0.001–$0.005 USDC) with **x402 v2** or **MPP (Machine Payments Protocol)** on **Base** (`eip155:8453`) or **Solana** (`solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp`).
+
+## Agent Identity & Discovery
+
+| Resource | Value / URL |
+| --- | --- |
+| **MCP Streamable HTTP** | `https://x402.iafri.com/mcp` |
+| **A2A Agent Card** | `https://x402.iafri.com/.well-known/agent-card.json` |
+| **ERC-8004 On-Chain Identity** | `agentId #1234345` (Base mainnet) |
+| **x402 Discovery** | `https://x402.iafri.com/.well-known/x402` |
+| **OpenAPI 3.1 Spec** | `https://x402.iafri.com/openapi.json` |
+| **LLM Catalog (`llms.txt`)** | `https://x402.iafri.com/llms.txt` |
+| **Protocols** | x402 v2 (`PAYMENT-REQUIRED` / `PAYMENT-SIGNATURE`) & MPP (`WWW-Authenticate: Payment` / `Authorization: Payment`) |
+| **Settlement Networks** | Base USDC (`eip155:8453`) & Solana USDC (`solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp`) |
 
 ## Quickstart
 
@@ -64,46 +77,54 @@ Example MCP client config with Docker:
 | `X402_MCP_URL` | `https://x402.iafri.com/mcp` | Upstream Streamable HTTP MCP endpoint |
 | `X402_MCP_TIMEOUT` | `30` | HTTP request timeout in seconds |
 
-## Available Tools (27 Base USDC x402 v2 Tools)
+## Available Tools (35 Dual-Chain Base + Solana USDC / x402 v2 + MPP Tools)
 
-### Crypto, DeFi & On-Chain
-| Tool | Description |
-| --- | --- |
-| `hl_funding_alpha` | Real-time Hyperliquid 235-perp extreme funding-rate & open-interest alpha feed |
-| `hl_l2_spreads` | Live Hyperliquid L2 orderbook best bid/ask spread & top-of-book depth across major pairs |
-| `hl_breakout_signals` | Live 15m EMA20/EMA50 + 20-bar Donchian breakout signals across 10 liquid Hyperliquid perps |
-| `dex_token_price` | Live cross-DEX token price, 24h volume, liquidity & FDV via DexScreener |
-| `base_wallet_state` | Live Base mainnet wallet state: ETH/USDC balance, contract check, nonce & gas price |
-| `base_swap_quote` | Live Base mainnet DEX swap quote via KyberSwap Aggregator (Velora Augustus v6.2 fallback) |
-| `x402_preflight` | Pre-payment x402 endpoint preflight check: probes HTTP 402 & decodes v1/v2 `PAYMENT-REQUIRED` |
-| `ofac_screen` | Live US Treasury OFAC SDN sanctions screening for crypto wallet addresses & entity/person names |
+### Crypto, DeFi, Security & On-Chain (13)
+| Tool | Price (USDC) | Description |
+| --- | --- | --- |
+| `hl_funding_alpha` | $0.002 | Real-time Hyperliquid 235-perp extreme funding-rate & open-interest alpha feed |
+| `hl_l2_spreads` | $0.002 | Live Hyperliquid L2 orderbook best bid/ask spread & top-of-book depth across major pairs |
+| `hl_breakout_signals` | $0.005 | Live 15m EMA20/EMA50 + 20-bar Donchian breakout signals across 10 liquid Hyperliquid perps |
+| `dex_token_price` | $0.002 | Live cross-DEX token price, 24h volume, liquidity & FDV via DexScreener |
+| `base_wallet_state` | $0.001 | Live Base mainnet wallet state: ETH/USDC balance, contract check, nonce & gas price |
+| `base_swap_quote` | $0.001 | Live Base mainnet DEX swap quote via KyberSwap Aggregator (Velora Augustus v6.2 fallback) |
+| `base_tx_status` | $0.002 | Multi-chain EVM transaction receipt, finality, gas/fee breakdown & ERC-20 Transfer decoder (Base, Ethereum, Arbitrum, Optimism, Polygon) |
+| `solana_swap_quote` | $0.001 | Live Solana DEX swap quote & optional unsigned transaction builder via Jupiter Swap v1 |
+| `tx_guard` | $0.002 | Pre-send EVM transaction safety & send-trap guard (OFAC SDN, zero/burn/token traps, bytecode & balances) with allow/warn/block verdict |
+| `evm_decode_calldata` | $0.002 | Pure-Python EVM calldata ABI decoder (21 built-in DeFi/x402/ERC-8004 selectors + Sourcify 4byte + multicall decode + risk flags) |
+| `x402_preflight` | $0.001 | Pre-payment x402 endpoint preflight check: probes HTTP 402 & decodes v1/v2 `PAYMENT-REQUIRED` |
+| `ofac_screen` | $0.001 | Live US Treasury OFAC SDN sanctions screening for crypto wallet addresses & entity/person names |
+| `prompt_injection_scan` | $0.002 | Deterministic zero-dependency LLM prompt-injection & Unicode smuggling scanner across 7 weighted signal families |
 
-### Web, SEO & Domain Intelligence
-| Tool | Description |
-| --- | --- |
-| `extract_markdown` | Clean token-efficient HTML-to-text/Markdown extractor for any public URL |
-| `html_tables` | SSRF-guarded HTML `<table>` extractor for URLs or raw HTML |
-| `page_seo_check` | Live on-page SEO audit: title, meta, H1/H2, canonical, OG tags, alt coverage & ranked fixes |
-| `domain_intel` | Live DNS resolution, TLS certificate issuer/expiry, and HTTP header check |
-| `ssl_check` | SSRF-guarded live TLS/SSL certificate inspector (validity, days remaining, issuer, SANs) |
-| `whois_rdap` | Live RFC 9083 RDAP domain registration & WHOIS intelligence |
-| `robots_sitemap` | SSRF-guarded `robots.txt` & sitemap XML/XML.GZ parser with AI crawler policy matrix |
-| `company_snapshot` | Extract company summary, social profiles, public contact emails & tech-stack hints from a domain |
-| `email_verify` | Live email & domain deliverability verification (RFC-5322, MX/SPF/DMARC, disposable/role checks) |
-| `rss_parse` | SSRF-guarded RSS 2.0 / Atom 1.0 feed parser & normalizer |
-| `web_search` | Multi-source pure-API web search (Wikipedia, Hacker News Algolia, GitHub Public Search) |
+### Web, SEO & Domain Intelligence (11)
+| Tool | Price (USDC) | Description |
+| --- | --- | --- |
+| `extract_markdown` | $0.002 | Clean token-efficient HTML-to-text/Markdown extractor for any public URL |
+| `html_tables` | $0.001 | SSRF-guarded HTML `<table>` extractor for URLs or raw HTML |
+| `page_seo_check` | $0.005 | Live on-page SEO audit: title, meta, H1/H2, canonical, OG tags, alt coverage & ranked fixes |
+| `domain_intel` | $0.002 | Live DNS resolution, TLS certificate issuer/expiry, and HTTP header check |
+| `ssl_check` | $0.001 | SSRF-guarded live TLS/SSL certificate inspector (validity, days remaining, issuer, SANs) |
+| `whois_rdap` | $0.001 | Live RFC 9083 RDAP domain registration & WHOIS intelligence |
+| `robots_sitemap` | $0.001 | SSRF-guarded `robots.txt` & sitemap XML/XML.GZ parser with AI crawler policy matrix |
+| `company_snapshot` | $0.005 | Extract company summary, social profiles, public contact emails & tech-stack hints from a domain |
+| `email_verify` | $0.002 | Live email & domain deliverability verification (RFC-5322, MX/SPF/DMARC, disposable/role checks) |
+| `rss_parse` | $0.001 | SSRF-guarded RSS 2.0 / Atom 1.0 feed parser & normalizer |
+| `web_search` | $0.002 | Multi-source pure-API web search (Wikipedia, Hacker News Algolia, GitHub Public Search) |
 
-### Developer, Data & Reference Utilities
-| Tool | Description |
-| --- | --- |
-| `github_repo_intel` | Live public GitHub repo intelligence: stars, forks, open issues, latest release, license & activity |
-| `live_bounties` | Live aggregated, spam-filtered open USDC/SOL/GitHub developer bounties JSON feed |
-| `cron_next` | Deterministic sub-2ms 5-field cron schedule evaluator with IANA timezone support |
-| `csv_preflight` | Deterministic CSV pre-import validation: delimiter, header, row/column counts & type inference |
-| `json_preflight` | Deterministic broken-JSON preflight & repair (strips code fences, JS comments, trailing commas) |
-| `fx_rate` | Live ECB reference foreign-exchange rate & amount conversion |
-| `weather` | Live global weather & 3-day forecast by city via Open-Meteo |
-| `geo_intel` | Global geocoding, reverse geocoding, postal code lookup & IANA timezone conversion |
+### Developer, Data & Reference Utilities (11)
+| Tool | Price (USDC) | Description |
+| --- | --- | --- |
+| `github_repo_intel` | $0.002 | Live public GitHub repo intelligence: stars, forks, open issues, latest release, license & activity |
+| `live_bounties` | $0.005 | Live aggregated, spam-filtered open USDC/SOL/GitHub developer bounties JSON feed |
+| `cron_next` | $0.001 | Deterministic sub-2ms 5-field cron schedule evaluator with IANA timezone support |
+| `csv_preflight` | $0.001 | Deterministic CSV pre-import validation: delimiter, header, row/column counts & type inference |
+| `json_preflight` | $0.001 | Deterministic broken-JSON preflight & repair (strips code fences, JS comments, trailing commas) |
+| `markdown_toc` | $0.001 | SSRF-guarded Markdown outline, nested TOC, links, fenced code blocks & reading-time stats |
+| `semver_check` | $0.001 | Pure-Python SemVer 2.0 parser, comparator, constraint evaluator (`^`, `~`, `>=`, `||`), sorter & next-bump calculator |
+| `ics_parse` | $0.001 | SSRF-guarded RFC 5545 iCalendar (`.ics`) parser extracting VEVENT blocks and recurrence rules |
+| `fx_rate` | $0.002 | Live ECB reference foreign-exchange rate & amount conversion |
+| `weather` | $0.002 | Live global weather & 3-day forecast by city via Open-Meteo |
+| `geo_intel` | $0.002 | Global geocoding, reverse geocoding, postal code lookup & IANA timezone conversion |
 
 ## License
 
