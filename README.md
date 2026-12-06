@@ -2,7 +2,7 @@
 
 [![hpower2/iafri-x402-mcp MCP server](https://glama.ai/mcp/servers/hpower2/iafri-x402-mcp/badges/score.svg)](https://glama.ai/mcp/servers/hpower2/iafri-x402-mcp)
 
-Zero-dependency Python 3.9+ `stdio`-to-Streamable-HTTP MCP bridge to **50 live pay-per-call APIs & MCP tools** (including keyless OpenAI-compatible `/v1/chat/completions`) with **dual-chain USDC settlement (Base mainnet + Solana mainnet)** and **dual-protocol payment support (x402 v2 + MPP)** at `https://x402.iafri.com/mcp`.
+Zero-dependency Python 3.9+ `stdio`-to-Streamable-HTTP MCP bridge to **74 live pay-per-call APIs & MCP tools** (including keyless OpenAI-compatible `/v1/chat/completions`) with **dual-chain USDC settlement (Base mainnet + Solana mainnet)** and **dual-protocol payment support (x402 v2 + MPP)** at `https://x402.iafri.com/mcp`.
 
 No npm, no PyPI packages, no API keys or accounts required—pay per call ($0.001–$0.005 USDC) with **x402 v2** or **MPP (Machine Payments Protocol)** on **Base** (`eip155:8453`) or **Solana** (`solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp`).
 
@@ -77,7 +77,7 @@ Example MCP client config with Docker:
 | `X402_MCP_URL` | `https://x402.iafri.com/mcp` | Upstream Streamable HTTP MCP endpoint |
 | `X402_MCP_TIMEOUT` | `30` | HTTP request timeout in seconds |
 
-## Available Tools (50 Live Dual-Chain Base + Solana USDC / x402 v2 + MPP Tools & Endpoints)
+## Available Tools (74 Live Dual-Chain Base + Solana USDC / x402 v2 + MPP Tools & Endpoints)
 
 ### Keyless AI Inference & Security Analysis
 | Tool | Price (USDC) | Description |
@@ -136,6 +136,36 @@ Example MCP client config with Docker:
 | `fx_rate` | $0.002 | Live ECB reference foreign-exchange rate & amount conversion |
 | `weather` | $0.002 | Live global weather & 3-day forecast by city via Open-Meteo |
 | `geo_intel` | $0.002 | Global geocoding, reverse geocoding, postal code lookup & IANA timezone conversion |
+
+### Expanded AI Automation, DeFi Analytics, Macro & Security Suite (v2.6.0)
+| Tool | Price (USDC) | Description |
+| --- | --- | --- |
+| `token_security` | $0.002 | Multi-chain token rug/honeypot security scanner (EVM GoPlus + Honeypot.is + Solana RugCheck) |
+| `defi_yields` | $0.002 | Live DeFiLlama yield pool scanner & protocol TVL filter |
+| `polymarket_odds` | $0.002 | Live Polymarket prediction-market odds, 24h volume & liquidity scanner |
+| `evm_gas_tracker` | $0.001 | Parallel 5-chain EVM gas tracker (Base, Ethereum, Arbitrum, Optimism, Polygon) |
+| `ens_resolve` | $0.001 | ENS, Basenames (`.base.eth`) & reverse `0x` address resolver |
+| `dex_trending` | $0.002 | Live DexScreener top boosted trending tokens enriched with price, volume & liquidity |
+| `btc_mempool` | $0.001 | Live Bitcoin mempool & sat/vB fee tracker (Blockstream + mempool.space fallback) |
+| `crypto_market_pulse` | $0.002 | Live Crypto Fear & Greed Index + CoinGecko global market cap & dominance pulse |
+| `stablecoin_peg` | $0.002 | Live DeFiLlama USD stablecoin peg & depeg monitor (bps deviation & supply deltas) |
+| `defi_hacks` | $0.002 | Live DeFiLlama crypto exploit & hack intelligence feed by chain & attack vector |
+| `pkg_security` | $0.002 | Live npm & PyPI package vulnerability scanner via OSV.dev (CVE/GHSA advisories) |
+| `chain_tvl` | $0.001 | Live DeFiLlama blockchain TVL leaderboard & global market share |
+| `defi_fees` | $0.002 | Live DeFiLlama protocol fees & revenue leaderboard (24h/7d/30d/all-time) |
+| `dex_volumes` | $0.002 | Live DeFiLlama DEX trading volume rankings (global & per-chain) |
+| `evm_contract_info` | $0.002 | Live Sourcify v2 EVM smart contract verifier, proxy implementation & ABI lookup |
+| `sec_filings` | $0.002 | Live SEC EDGAR public company filings lookup (10-K, 10-Q, 8-K, Form 4) |
+| `ai_translate` | $0.003 | Keyless AI text translator with tone control & language detection |
+| `ai_classify` | $0.003 | Keyless AI zero-shot text classifier & sentiment scorer |
+| `ai_sql_gen` | $0.003 | Keyless AI natural-language to read-only SQL SELECT generator with DDL/DML safety guard |
+| `ai_regex_gen` | $0.003 | Keyless AI regex generator with live Python `re.compile()` verification |
+| `ai_commit_msg` | $0.003 | Keyless AI Conventional Commits generator from unified git diffs |
+| `ai_pii_redact` | $0.003 | Hybrid regex + AI contextual PII redactor (mask/hash/detect) |
+| `ai_test_gen` | $0.003 | Keyless AI unit test generator (pytest, unittest, jest, vitest, go, junit) |
+| `ai_meeting_notes` | $0.003 | Keyless AI meeting transcript extractor (summary, decisions, action items) |
+
+> Full live 74-tool catalog & OpenAPI 3.1 schema: [`https://x402.iafri.com/.well-known/x402`](https://x402.iafri.com/.well-known/x402) and [`https://x402.iafri.com/openapi.json`](https://x402.iafri.com/openapi.json).
 
 ## License
 
