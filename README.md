@@ -2,7 +2,7 @@
 
 [![hpower2/iafri-x402-mcp MCP server](https://glama.ai/mcp/servers/hpower2/iafri-x402-mcp/badges/score.svg)](https://glama.ai/mcp/servers/hpower2/iafri-x402-mcp)
 
-Zero-dependency Python 3.9+ `stdio`-to-Streamable-HTTP MCP bridge to **100 live pay-per-call APIs & MCP tools** (including keyless OpenAI-compatible `/v1/chat/completions`) with **dual-chain USDC settlement (Base mainnet + Solana mainnet)** and **dual-protocol payment support (x402 v2 + MPP)** at `https://x402.iafri.com/mcp`.
+Zero-dependency Python 3.9+ `stdio`-to-Streamable-HTTP MCP bridge to **124 live pay-per-call APIs & MCP tools** (including keyless OpenAI-compatible `/v1/chat/completions`) with **dual-chain USDC settlement (Base mainnet + Solana mainnet)** and **dual-protocol payment support (x402 v2 + MPP)** at `https://x402.iafri.com/mcp`.
 
 No npm, no PyPI packages, no API keys or accounts required—pay per call ($0.001–$0.005 USDC) with **x402 v2** or **MPP (Machine Payments Protocol)** on **Base** (`eip155:8453`) or **Solana** (`solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp`).
 
@@ -77,7 +77,7 @@ Example MCP client config with Docker:
 | `X402_MCP_URL` | `https://x402.iafri.com/mcp` | Upstream Streamable HTTP MCP endpoint |
 | `X402_MCP_TIMEOUT` | `30` | HTTP request timeout in seconds |
 
-## Available Tools (100 Live Dual-Chain Base + Solana USDC / x402 v2 + MPP Tools & Endpoints)
+## Available Tools (124 Live Dual-Chain Base + Solana USDC / x402 v2 + MPP Tools & Endpoints)
 
 ### Keyless AI Inference & Security Analysis
 | Tool | Price (USDC) | Description |
@@ -197,7 +197,7 @@ Example MCP client config with Docker:
 | `ai_rubric_score` | $0.003 | Keyless AI weighted rubric evaluator grading submissions 0-100 across custom criteria |
 | `ai_prompt_optimize` | $0.003 | Keyless AI prompt engineer splitting draft prompts into system + user templates with token delta |
 
-> Full live 100-tool catalog & OpenAPI 3.1 schema: [`https://x402.iafri.com/.well-known/x402`](https://x402.iafri.com/.well-known/x402) and [`https://x402.iafri.com/openapi.json`](https://x402.iafri.com/openapi.json).
+> Full live 124-tool catalog & OpenAPI 3.1 schema (v3.1.0): [`https://x402.iafri.com/.well-known/x402`](https://x402.iafri.com/.well-known/x402) and [`https://x402.iafri.com/openapi.json`](https://x402.iafri.com/openapi.json).
 
 ## License
 
