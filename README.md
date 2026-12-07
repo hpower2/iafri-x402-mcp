@@ -2,7 +2,7 @@
 
 [![hpower2/iafri-x402-mcp MCP server](https://glama.ai/mcp/servers/hpower2/iafri-x402-mcp/badges/score.svg)](https://glama.ai/mcp/servers/hpower2/iafri-x402-mcp)
 
-Zero-dependency Python 3.9+ `stdio`-to-Streamable-HTTP MCP bridge to **125 live pay-per-call APIs & MCP tools** (including keyless OpenAI-compatible `/v1/chat/completions` and AI image generation) with **dual-chain USDC settlement (Base mainnet + Solana mainnet)** and **dual-protocol payment support (x402 v2 + MPP)** at `https://x402.iafri.com/mcp`.
+Zero-dependency Python 3.9+ `stdio`-to-Streamable-HTTP MCP bridge to **128 live pay-per-call APIs & MCP tools** (including keyless OpenAI-compatible `/v1/chat/completions`, live web-search answers, Polymarket smart-money whale scan, deep multi-file code review, and AI image generation) with **dual-chain USDC settlement (Base mainnet + Solana mainnet)** and **dual-protocol payment support (x402 v2 + MPP)** at `https://x402.iafri.com/mcp`.
 
 No npm, no PyPI packages, no API keys or accounts required—pay per call ($0.001–$0.05 USDC) with **x402 v2** or **MPP (Machine Payments Protocol)** on **Base** (`eip155:8453`) or **Solana** (`solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp`).
 
@@ -77,13 +77,16 @@ Example MCP client config with Docker:
 | `X402_MCP_URL` | `https://x402.iafri.com/mcp` | Upstream Streamable HTTP MCP endpoint |
 | `X402_MCP_TIMEOUT` | `30` | HTTP request timeout in seconds |
 
-## Available Tools (125 Live Dual-Chain Base + Solana USDC / x402 v2 + MPP Tools & Endpoints)
+## Available Tools (128 Live Dual-Chain Base + Solana USDC / x402 v2 + MPP Tools & Endpoints)
 
-### Keyless AI Inference & Security Analysis
+### High-Ticket Intelligence, Search, Code Review & Image Gen (v3.3.0)
 | Tool | Price (USDC) | Description |
 | --- | --- | --- |
-| `v1_chat_completions` | $0.002+ | Keyless OpenAI-compatible `/v1/chat/completions` LLM gateway settled per request in Base or Solana USDC |
 | `ai_image_gen` | $0.05 | High-res AI image generation via xAI Grok Imagine & Zhipu CogView-4 with style and aspect ratio controls |
+| `live_search_answer` | $0.045 | Live multi-source web search + grounded AI synthesis with inline citations |
+| `deep_code_review` | $0.035 | Deep multi-file security, architecture, and bug code review with actionable patch suggestions |
+| `pm_smart_money_scan` | $0.025 | Polymarket smart-money whale position, orderbook imbalance & consensus scanner |
+| `v1_chat_completions` | $0.002+ | Keyless OpenAI-compatible `/v1/chat/completions` LLM gateway settled per request in Base or Solana USDC |
 | `ai_extract_json` | $0.002 | Structured JSON extraction from unstructured text or URLs against a caller-supplied schema |
 | `ai_url_summarize` | $0.002 | Fetch and summarize any public URL into concise key takeaways |
 | `ai_code_review` | $0.005 | Automated security, bug, and maintainability review for code snippets or diffs |
@@ -198,7 +201,7 @@ Example MCP client config with Docker:
 | `ai_rubric_score` | $0.003 | Keyless AI weighted rubric evaluator grading submissions 0-100 across custom criteria |
 | `ai_prompt_optimize` | $0.003 | Keyless AI prompt engineer splitting draft prompts into system + user templates with token delta |
 
-> Full live 125-tool catalog & OpenAPI 3.1 schema (v3.2.0): [`https://x402.iafri.com/.well-known/x402`](https://x402.iafri.com/.well-known/x402) and [`https://x402.iafri.com/openapi.json`](https://x402.iafri.com/openapi.json).
+> Full live 128-tool catalog & OpenAPI 3.1 schema (v3.3.0): [`https://x402.iafri.com/.well-known/x402`](https://x402.iafri.com/.well-known/x402) and [`https://x402.iafri.com/openapi.json`](https://x402.iafri.com/openapi.json).
 
 ## License
 

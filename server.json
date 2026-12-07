@@ -2,12 +2,12 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.hpower2/iafri-x402",
   "title": "iAfri x402 APIs",
-  "description": "125 AI, image gen, DeFi, security & dev tools + keyless LLM via x402 v2 & MPP (Base/Solana USDC)",
+  "description": "128 pay-per-call AI, search, code review, Polymarket, image gen, DeFi & dev tools via x402 v2 & MPP",
   "repository": {
     "url": "https://github.com/hpower2/iafri-x402-mcp",
     "source": "github"
   },
-  "version": "3.2.0",
+  "version": "3.3.0",
   "websiteUrl": "https://x402.iafri.com",
   "remotes": [
     {
